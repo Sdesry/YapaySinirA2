@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "validation_plan": {
+    "version": 1,
+    "config": {
+      "stage": 1,
+      "split_sha256": "ce7f4381d429dccb854b34ff9542bf46e29885382536ae10d24427a8eb1f9ab1",
+      "counts": {
+        "train": 638,
+        "val": 160,
+        "test": 799
+      },
+      "classes": [
+        "Persian",
+        "Siamese",
+        "beagle",
+        "chihuahua",
+        "pug",
+        "samoyed",
+        "pomeranian",
+        "great_pyrenees"
+      ],
+      "split_seed": 2026,
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "model": "ResNet18",
+      "weights_1B_1C": "IMAGENET1K_V1",
+      "experiments": {
+        "1A": "scratch",
+        "1B": "fixed 8 logits",
+        "1C": "FC",
+        "1D": "same-seed best 1C, layer4 + FC"
+      },
+      "imagenet_indices": [
+        283,
+        284,
+        162,
+        151,
+        254,
+        258,
+        259,
+        257
+      ],
+      "selection": "validation macro F1",
+      "max_epochs": 25,
+      "patience": 5,
+      "batch": 32,
+      "loss": "CrossEntropy",
+      "optimizer": "AdamW",
+      "weight_decay": 0.0001,
+      "lr": {
+        "1A": 0.001,
+        "1C": 0.001,
+        "1D_layer4": 1e-05,
+        "1D_fc": 0.0001
+      }
+    },
+    "resize": 256,
+    "crop": 224,
+    "flip": 0.5,
+    "precision": "FP32",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "criterion": "max val macro F1, first tie",
+    "cost": "train + validation, excludes checkpoint IO and input caching"
+  },
+  "weights_sha256": {
+    "1D_42_best.pt": "4e084da170f5546e5f825e786831496fd324b0c12670e7c4f55c5eb1c4cd5ecc",
+    "1A_42_best.pt": "782931303210546565124ffd03587eae7d42d066600797417c5c651a393bd571",
+    "1C_2026_best.pt": "c2d9ca75373ee6f3b84429a36d7427475696672a00f326b6a00f6a1de1bc290f",
+    "1A_123_best.pt": "c0d988beb19863e681d9b18b386cabcea9cc9e32f98d22c768b78e2c6b522d85",
+    "1D_2026_best.pt": "4a7fd18c2167a98aff7bcdf13142bf8fe75921f42bbea895efc3a74f68e9ff98",
+    "1C_42_best.pt": "21d5c9ea655c8db6169aedc2b5dbd7d5b53c8e0c90fa9d896e8ad39b3b2ebdd2",
+    "1C_123_best.pt": "5e748d97dc95d04446de9708d9cffc80003c37729e63e28746849c6e379c8032",
+    "1A_2026_best.pt": "6c71e752bed97e03e83ecfc42310756225598356d149ed912a12491e696f789e",
+    "1D_123_best.pt": "83541fdb966fa15d874eaa714a02504baddd7831a49f039205408e1022fdff54"
+  },
+  "imagenet_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "chosen": {
+    "1A": "1A_42",
+    "1B": "1B_fixed",
+    "1C": "1C_2026",
+    "1D": "1D_123"
+  },
+  "all_runs": [
+    "1A_42",
+    "1A_123",
+    "1A_2026",
+    "1B_fixed",
+    "1C_42",
+    "1C_123",
+    "1C_2026",
+    "1D_42",
+    "1D_123",
+    "1D_2026"
+  ],
+  "ids80": [
+    "Persian_22",
+    "Persian_99",
+    "Persian_262",
+    "Persian_6",
+    "Persian_76",
+    "Persian_32",
+    "Persian_239",
+    "Persian_43",
+    "Persian_34",
+    "Persian_63",
+    "Siamese_69",
+    "Siamese_59",
+    "Siamese_26",
+    "Siamese_233",
+    "Siamese_75",
+    "Siamese_9",
+    "Siamese_88",
+    "Siamese_60",
+    "Siamese_228",
+    "Siamese_95",
+    "beagle_32",
+    "beagle_83",
+    "beagle_53",
+    "beagle_27",
+    "beagle_46",
+    "beagle_204",
+    "beagle_80",
+    "beagle_67",
+    "beagle_19",
+    "beagle_20",
+    "chihuahua_26",
+    "chihuahua_44",
+    "chihuahua_8",
+    "chihuahua_93",
+    "chihuahua_56",
+    "chihuahua_9",
+    "chihuahua_90",
+    "chihuahua_33",
+    "chihuahua_64",
+    "chihuahua_85",
+    "pug_42",
+    "pug_94",
+    "pug_68",
+    "pug_198",
+    "pug_1",
+    "pug_97",
+    "pug_31",
+    "pug_35",
+    "pug_43",
+    "pug_82",
+    "samoyed_40",
+    "samoyed_21",
+    "samoyed_192",
+    "samoyed_41",
+    "samoyed_24",
+    "samoyed_70",
+    "samoyed_48",
+    "samoyed_91",
+    "samoyed_63",
+    "samoyed_56",
+    "pomeranian_1",
+    "pomeranian_85",
+    "pomeranian_38",
+    "pomeranian_78",
+    "pomeranian_98",
+    "pomeranian_43",
+    "pomeranian_86",
+    "pomeranian_76",
+    "pomeranian_192",
+    "pomeranian_54",
+    "great_pyrenees_194",
+    "great_pyrenees_6",
+    "great_pyrenees_39",
+    "great_pyrenees_42",
+    "great_pyrenees_63",
+    "great_pyrenees_72",
+    "great_pyrenees_68",
+    "great_pyrenees_36",
+    "great_pyrenees_3",
+    "great_pyrenees_71"
+  ],
+  "seed": 2026,
+  "main": "macro F1, argmax, zero_division=0",
+  "input": "RGB resize short side 256 bilinear, center 224, ImageNet, no flip",
+  "precision": "FP32",
+  "ece": "10 equal bins [a,b), last includes 1",
+  "auc": "OvR macro",
+  "features": "avgpool 512 raw, PCA full fit train, t-SNE test raw, distances L2-normalized",
+  "tsne": {
+    "perplexity": 30,
+    "init": "pca",
+    "learning_rate": "auto",
+    "random_state": 2026,
+    "max_iter": 1000
+  },
+  "latency": "32 cached GPU images, forward and softmax, 20 warmups, 100 synchronized batches, ms per sample",
+  "xai": "true logit layer4[-1], 28px stride 28 occlusion, foreground/background, top 15% vs random equal area, first two IDs for feature maps",
+  "corruption": {
+    "noise": [
+      0.03,
+      0.08
+    ],
+    "blur": [
+      [
+        3,
+        0.8
+      ],
+      [
+        7,
+        1.6
+      ]
+    ],
+    "brightness": [
+      0.8,
+      1.2
+    ],
+    "contrast": [
+      0.8,
+      1.2
+    ],
+    "rotation": [
+      -15,
+      15
+    ],
+    "occlusion": [
+      0.1,
+      0.2
+    ],
+    "seed": 2026
+  },
+  "comparison": "all test seeds, median-validation runs for XAI and corruptions, no test tuning"
+}
